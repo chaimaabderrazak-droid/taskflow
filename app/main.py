@@ -4,8 +4,10 @@ from itertools import count
 from fastapi import FastAPI, HTTPException
 
 from app.models import Task, TaskInput
+from app.observability import setup
 
 app = FastAPI(title="TaskFlow API", version="1.0.0")
+setup(app)
 tasks: dict[int, Task] = {}
 ids = count(1)
 

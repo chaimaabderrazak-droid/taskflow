@@ -56,3 +56,12 @@ def test_unknown_task():
 
 def test_invalid_task():
     assert client.post("/tasks", json={"title": ""}).status_code == 422
+
+
+def test_metrics():
+    create_task()
+    client.get("/tasks/999")
+    body = client.get("/metrics/").text
+    assert "http_requests_total" in body
+    assert "http_request_duration_seconds" in body
+    assert 'http_errors_total{path="/tasks/{task_id}",status="404"}' in body
