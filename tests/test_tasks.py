@@ -65,3 +65,9 @@ def test_metrics():
     assert "http_requests_total" in body
     assert "http_request_duration_seconds" in body
     assert 'http_errors_total{path="/tasks/{task_id}",status="404"}' in body
+
+
+def test_security_headers():
+    headers = client.get("/health").headers
+    assert headers["x-content-type-options"] == "nosniff"
+    assert headers["cross-origin-resource-policy"] == "same-origin"

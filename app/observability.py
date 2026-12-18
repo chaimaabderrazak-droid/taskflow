@@ -49,6 +49,8 @@ def setup(app: FastAPI):
             ERRORS.labels(path, status).inc()
         level = logging.ERROR if response.status_code >= 400 else logging.INFO
         logger.log(level, "request", extra={"extra_fields": fields})
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
         return response
 
     FastAPIInstrumentor.instrument_app(app)
