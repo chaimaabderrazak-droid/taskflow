@@ -6,7 +6,7 @@ on:
   pull_request:
 
 env:
-  IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/taskflow
+  IMAGE: chaima129/taskflow
 
 jobs:
   test:
@@ -45,7 +45,7 @@ jobs:
       - uses: docker/login-action@v3
         if: github.event_name == 'push'
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          username: chaima129
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - uses: docker/build-push-action@v6
         with:
